@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevToolkit</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: we import 2 fonts from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ========================
+       HEADER / HERO SECTION
+       Think of this like the "title screen" of a game
+  ======================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚙️</span>
+        <span class="logo-text">DevToolkit</span>
+      </div>
+      <p class="header-tagline">Handy tools for developers & everyone else.</p>
+    </div>
+  </header>
+
+  <!-- ========================
+       TOOL NAVIGATION TABS
+       Like a menu — click a tab to switch tools
+  ======================== -->
+  <nav class="tab-bar">
+    <button class="tab active" data-tool="text-case">🔤 Case Converter</button>
+    <button class="tab" data-tool="word-count">📊 Word Counter</button>
+    <button class="tab" data-tool="color-picker">🎨 Color Converter</button>
+    <button class="tab" data-tool="json-formatter">📋 JSON Formatter</button>
+    <button class="tab" data-tool="password-gen">🔒 Password Generator</button>
+  </nav>
+
+  <!-- ========================
+       MAIN CONTENT AREA
+       Only ONE tool panel is visible at a time
+       (JavaScript handles the switching)
+  ======================== -->
+  <main class="main-content">
+
+    <!-- ---- TOOL 1: Text Case Converter ---- -->
+    <section class="tool-panel active" id="text-case">
+      <h2 class="tool-title">Text Case Converter</h2>
+      <p class="tool-desc">Paste any text and instantly convert it to the case you need.</p>
+
+      <textarea class="input-box" id="case-input" placeholder="Type or paste your text here..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn" onclick="convertCase('upper')">UPPERCASE</button>
+        <button class="btn" onclick="convertCase('lower')">lowercase</button>
+        <button class="btn" onclick="convertCase('title')">Title Case</button>
+        <button class="btn" onclick="convertCase('sentence')">Sentence case</button>
+        <button class="btn btn-ghost" onclick="copyOutput('case-output')">📋 Copy</button>
+      </div>
+
+      <div class="output-box" id="case-output">Your converted text will appear here.</div>
+    </section>
+
+    <!-- ---- TOOL 2: Word & Character Counter ---- -->
+    <section class="tool-panel" id="word-count">
+      <h2 class="tool-title">Word & Character Counter</h2>
+      <p class="tool-desc">Know exactly how long your text is — great for tweets, essays, or bios.</p>
+
+      <textarea class="input-box" id="wc-input" placeholder="Start typing or paste text here..." oninput="countWords()"></textarea>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-words">0</span>
+          <span class="stat-label">Words</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-chars">0</span>
+          <span class="stat-label">Characters</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-chars-no-space">0</span>
+          <span class="stat-label">Chars (no spaces)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-sentences">0</span>
+          <span class="stat-label">Sentences</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-lines">0</span>
+          <span class="stat-label">Lines</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-read-time">0 sec</span>
+          <span class="stat-label">Read Time</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- TOOL 3: Color Converter ---- -->
+    <section class="tool-panel" id="color-picker">
+      <h2 class="tool-title">Color Converter</h2>
+      <p class="tool-desc">Pick a color and instantly get its HEX, RGB, and HSL values.</p>
+
+      <div class="color-picker-area">
+        <div class="color-preview-wrap">
+          <input type="color" id="color-input" value="#6C63FF" oninput="updateColor()" />
+          <div class="color-swatch" id="color-swatch" style="background:#6C63FF;"></div>
+        </div>
+
+        <div class="color-values">
+          <div class="color-row">
+            <label>HEX</label>
+            <div class="color-val-box" id="hex-val">#6C63FF</div>
+            <button class="btn btn-sm" onclick="copyText('hex-val')">Copy</button>
+          </div>
+          <div class="color-row">
+            <label>RGB</label>
+            <div class="color-val-box" id="rgb-val">rgb(108, 99, 255)</div>
+            <button class="btn btn-sm" onclick="copyText('rgb-val')">Copy</button>
+          </div>
+          <div class="color-row">
+            <label>HSL</label>
+            <div class="color-val-box" id="hsl-val">hsl(243, 100%, 69%)</div>
+            <button class="btn btn-sm" onclick="copyText('hsl-val')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="color-presets">
+        <p class="preset-label">Quick Presets:</p>
+        <div class="preset-swatches">
+          <div class="preset" style="background:#FF6B6B" onclick="setPreset('#FF6B6B')" title="Coral"></div>
+          <div class="preset" style="background:#4ECDC4" onclick="setPreset('#4ECDC4')" title="Teal"></div>
+          <div class="preset" style="background:#FFE66D" onclick="setPreset('#FFE66D')" title="Yellow"></div>
+          <div class="preset" style="background:#6C63FF" onclick="setPreset('#6C63FF')" title="Purple"></div>
+          <div class="preset" style="background:#2ECC71" onclick="setPreset('#2ECC71')" title="Green"></div>
+          <div class="preset" style="background:#E74C3C" onclick="setPreset('#E74C3C')" title="Red"></div>
+          <div class="preset" style="background:#3498DB" onclick="setPreset('#3498DB')" title="Blue"></div>
+          <div class="preset" style="background:#1A1A2E" onclick="setPreset('#1A1A2E')" title="Dark Navy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- TOOL 4: JSON Formatter ---- -->
+    <section class="tool-panel" id="json-formatter">
+      <h2 class="tool-title">JSON Formatter</h2>
+      <p class="tool-desc">Paste messy JSON and make it clean and readable instantly.</p>
+
+      <textarea class="input-box mono" id="json-input" placeholder='Paste raw JSON here, e.g. {"name":"Alice","age":25}'></textarea>
+
+      <div class="btn-row">
+        <button class="btn" onclick="formatJSON()">✨ Format</button>
+        <button class="btn btn-ghost" onclick="minifyJSON()">Minify</button>
+        <button class="btn btn-ghost" onclick="copyOutput('json-output')">📋 Copy</button>
+        <button class="btn btn-danger" onclick="clearJSON()">Clear</button>
+      </div>
+
+      <div class="json-status" id="json-status"></div>
+      <pre class="output-box mono" id="json-output">Formatted JSON will appear here.</pre>
+    </section>
+
+    <!-- ---- TOOL 5: Password Generator ---- -->
+    <section class="tool-panel" id="password-gen">
+      <h2 class="tool-title">Password Generator</h2>
+      <p class="tool-desc">Generate strong, random passwords you can actually trust.</p>
+
+      <div class="pass-controls">
+        <div class="pass-control-row">
+          <label>Length: <strong id="length-display">16</strong></label>
+          <input type="range" id="pass-length" min="6" max="64" value="16" oninput="updateLengthDisplay()" />
+        </div>
+
+        <div class="checkbox-grid">
+          <label class="checkbox-label">
+            <input type="checkbox" id="inc-upper" checked /> Uppercase (A–Z)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="inc-lower" checked /> Lowercase (a–z)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="inc-numbers" checked /> Numbers (0–9)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="inc-symbols" /> Symbols (!@#$...)
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-full" onclick="generatePassword()">🔑 Generate Password</button>
+
+      <div class="password-result" id="password-result">
+        <span id="password-display">Click Generate to create a password</span>
+        <button class="btn btn-sm" onclick="copyText('password-display')">📋 Copy</button>
+      </div>
+
+      <div class="strength-bar-wrap">
+        <div class="strength-bar" id="strength-bar"></div>
+      </div>
+      <p class="strength-label" id="strength-label"></p>
+    </section>
+
+  </main>
+
+  <!-- ========================
+       FOOTER
+  ======================== -->
+  <footer class="footer">
+    <p>Built with ❤️ using HTML, CSS & JavaScript &nbsp;·&nbsp; Open source on GitHub</p>
+  </footer>
+
+  <!-- Link our JavaScript file — always at the BOTTOM of body -->
+  <script src="script.js"></script>
+
+</body>
+</html>
